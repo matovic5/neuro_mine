@@ -275,9 +275,14 @@ def generate_insights_from_file(filepath: str, **kwargs) -> pd.DataFrame:
 
 
 def barcode_cluster_plot(insight_df: pd.DataFrame, predictor_names: List[str]) -> Tuple[pl.Figure, pd.DataFrame]:
-    barcode_labels = [ph for ph in predictor_names] + ["Nonlinear"]
+    non_linearity = (np.array(insight_df["Linearity"]) != "linear")[:, None]
+    if np.all(np.logical_not(non_linearity)):
+        barcode_labels = [ph for ph in predictor_names] + ["Linear"]
+        non_linearity = np.logical_not(non_linearity)
+    else:
+        barcode_labels = [ph for ph in predictor_names] + ["Nonlinear"]
     barcode = np.hstack([(np.array(insight_df[ph]) == "Y")[:, None] for ph in predictor_names])
-    barcode = np.c_[barcode, (np.array(insight_df["Linearity"]) != "linear")[:, None]]
+    barcode = np.c_[barcode, non_linearity]
     df_barcode = pd.DataFrame(barcode, columns=barcode_labels)
     aggregate = from_indicators(df_barcode)
     fig = pl.figure()
