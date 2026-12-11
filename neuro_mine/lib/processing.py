@@ -629,8 +629,10 @@ def process_paired_files(resp_path: List[str], pred_path: List[str], configurati
                                                                                                              downsampling)
 
     if is_spike_data:
+        print(f"Running {output_file_name}")
         print("Responses are assumed to contain spikes")
     else:
+        print(f"Running {output_file_name}")
         print("Responses are assumed to be continuous values not spikes")
 
     # Save interpolated data with chosen column names if verbose flag is set

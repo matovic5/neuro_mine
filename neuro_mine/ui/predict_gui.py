@@ -1,4 +1,4 @@
-import importlib.resources
+from importlib.resources import files, as_file
 import json
 from PySide6.QtWidgets import QApplication, QWidget, QLineEdit, QMessageBox, QFileDialog
 from PySide6.QtCore import QProcess
@@ -7,7 +7,8 @@ import neuro_mine.ui.ui_utilities as uu
 import sys
 import os
 
-os.system('color')
+if os.name == "nt":
+    os.system("color")
 
 class Predict_App(QWidget, Ui_Widget):
     def __init__(self):
@@ -17,7 +18,7 @@ class Predict_App(QWidget, Ui_Widget):
         # process for running command line program
         self.p = None
 
-        self.lineEdit.setFocus()
+        self.lineEdit_2.setFocus()
 
         self.pushButton.clicked.connect(lambda: uu.browse_file(self, self.lineEdit, "Weights File", "*.hdf5", self.last_dir))
         self.pushButton_2.clicked.connect(lambda: uu.browse_file(self, self.lineEdit_2, "Analysis File", "*.hdf5", self.last_dir))
@@ -91,7 +92,7 @@ class Predict_App(QWidget, Ui_Widget):
         analysis = self.lineEdit_2.text()
         th_test = self.lineEdit_6.text()
 
-        with importlib.resources.path("neuro_mine.scripts", "neuromine_prediction.py") as script_path:
+        with as_file(files("neuro_mine.scripts").joinpath("neuromine_prediction.py")) as script_path:
             args = [str(script_path)]
 
             if predictors:

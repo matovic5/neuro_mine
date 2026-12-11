@@ -1,4 +1,4 @@
-import importlib.resources
+from importlib.resources import files, as_file
 import json
 from PySide6.QtGui import QPalette, QColor, QIntValidator, QDoubleValidator
 from PySide6.QtWidgets import QApplication, QWidget, QFileDialog, QLineEdit, QCheckBox, QMessageBox
@@ -269,7 +269,7 @@ class Mine_App(QWidget, Ui_Form):
         miner_train_fraction = self.lineEdit_10.text()
         downsampling = self.lineEdit_4.text()
 
-        with importlib.resources.path("neuro_mine.scripts", "neuromine_train.py") as script_path:
+        with as_file(files("neuro_mine.scripts").joinpath("neuromine_train.py")) as script_path:
             args = [str(script_path)]
 
             if predictors:
@@ -311,15 +311,26 @@ class Mine_App(QWidget, Ui_Form):
             if ignore_mem:
                 args.extend(["--ignore_mem"])
 
-            self.pushButton.setEnabled(False)
-            self.p = QProcess()
-            self.p.finished.connect(self.process_finished)
-            self.p.readyReadStandardOutput.connect(self.handle_command_line_update)
-            self.p.readyReadStandardError.connect(self.handle_command_line_error)
-            self.p.start(sys.executable, args)
+            if self.p is not None:
+
+                # Stop the running process
+                self.p.terminate()
+                print("### RUN STOPPED ###")
+
+            else:
+
+                self.pushButton.setText("Stop Run")
+                self.pushButton.setEnabled(True)
+
+                self.p = QProcess()
+                self.p.finished.connect(self.process_finished)
+                self.p.readyReadStandardOutput.connect(self.handle_command_line_update)
+                self.p.readyReadStandardError.connect(self.handle_command_line_error)
+                self.p.start(sys.executable, args)
 
     def process_finished(self):
         self.p = None
+        self.pushButton.setText("Run Model")
         self.update_button_states()
 
     def handle_command_line_update(self):

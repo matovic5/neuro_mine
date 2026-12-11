@@ -20,6 +20,23 @@
    <string>Neuro MINE Predict</string>
   </property>
   <layout class="QGridLayout" name="gridLayout">
+   <item row="6" column="0" colspan="2">
+    <widget class="QLabel" name="label_9">
+     <property name="focusPolicy">
+      <enum>Qt::FocusPolicy::StrongFocus</enum>
+     </property>
+     <property name="text">
+      <string>Test Threshold Cutoff:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="4">
+    <widget class="QPushButton" name="pushButton">
+     <property name="text">
+      <string>Browse...</string>
+     </property>
+    </widget>
+   </item>
    <item row="0" column="4">
     <widget class="QLabel" name="label">
      <property name="text">
@@ -30,62 +47,21 @@
      </property>
     </widget>
    </item>
-   <item row="4" column="1" colspan="3">
-    <widget class="QLineEdit" name="lineEdit_3"/>
-   </item>
-   <item row="5" column="0" colspan="2">
-    <widget class="QLabel" name="label_9">
-     <property name="text">
-      <string>Test Threshold Cutoff:</string>
-     </property>
-    </widget>
-   </item>
-   <item row="2" column="0">
-    <widget class="QLabel" name="label_4">
-     <property name="text">
-      <string>Analysis File Path:</string>
-     </property>
-    </widget>
-   </item>
-   <item row="5" column="3">
-    <widget class="QLabel" name="label_10">
-     <property name="text">
-      <string>[-1,1]</string>
-     </property>
-    </widget>
-   </item>
    <item row="4" column="4">
-    <widget class="QPushButton" name="pushButton_3">
-     <property name="text">
-      <string>Browse...</string>
-     </property>
-    </widget>
-   </item>
-   <item row="5" column="2">
-    <widget class="QLineEdit" name="lineEdit_6"/>
-   </item>
-   <item row="4" column="0">
-    <widget class="QLabel" name="label_5">
-     <property name="text">
-      <string>Configuration File Path:</string>
-     </property>
-    </widget>
-   </item>
-   <item row="1" column="0">
-    <widget class="QLabel" name="label_3">
-     <property name="text">
-      <string>Weights File Path:</string>
-     </property>
-    </widget>
-   </item>
-   <item row="3" column="4">
     <widget class="QPushButton" name="pushButton_4">
      <property name="text">
       <string>Browse...</string>
      </property>
     </widget>
    </item>
-   <item row="6" column="3" colspan="2">
+   <item row="6" column="3">
+    <widget class="QLabel" name="label_10">
+     <property name="text">
+      <string>[-1,1]</string>
+     </property>
+    </widget>
+   </item>
+   <item row="7" column="3" colspan="2">
     <widget class="QPushButton" name="pushButton_5">
      <property name="text">
       <string>Predict Responses</string>
@@ -95,38 +71,87 @@
      </property>
     </widget>
    </item>
-   <item row="1" column="4">
-    <widget class="QPushButton" name="pushButton">
-     <property name="text">
-      <string>Browse...</string>
+   <item row="6" column="2">
+    <widget class="QLineEdit" name="lineEdit_6">
+     <property name="focusPolicy">
+      <enum>Qt::FocusPolicy::NoFocus</enum>
      </property>
     </widget>
    </item>
-   <item row="3" column="0">
+   <item row="4" column="1" colspan="3">
+    <widget class="QTextEdit" name="textEdit"/>
+   </item>
+   <item row="2" column="1" colspan="3">
+    <widget class="QLineEdit" name="lineEdit">
+     <property name="focusPolicy">
+      <enum>Qt::FocusPolicy::NoFocus</enum>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="0">
     <widget class="QLabel" name="label_6">
      <property name="text">
       <string>Predictor File Path(s):</string>
      </property>
     </widget>
    </item>
-   <item row="1" column="1" colspan="3">
-    <widget class="QLineEdit" name="lineEdit"/>
+   <item row="2" column="0">
+    <widget class="QLabel" name="label_3">
+     <property name="text">
+      <string>Weights File Path:</string>
+     </property>
+    </widget>
    </item>
-   <item row="2" column="1" colspan="3">
-    <widget class="QLineEdit" name="lineEdit_2"/>
+   <item row="1" column="0">
+    <widget class="QLabel" name="label_4">
+     <property name="text">
+      <string>Analysis File Path:</string>
+     </property>
+    </widget>
    </item>
-   <item row="3" column="1" colspan="3">
-    <widget class="QTextEdit" name="textEdit"/>
-   </item>
-   <item row="2" column="4">
+   <item row="1" column="4">
     <widget class="QPushButton" name="pushButton_2">
      <property name="text">
       <string>Browse...</string>
      </property>
     </widget>
    </item>
+   <item row="1" column="1" colspan="3">
+    <widget class="QLineEdit" name="lineEdit_2"/>
+   </item>
+   <item row="3" column="0">
+    <widget class="QLabel" name="label_5">
+     <property name="text">
+      <string>Configuration File Path:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="4">
+    <widget class="QPushButton" name="pushButton_3">
+     <property name="text">
+      <string>Browse...</string>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="1" colspan="3">
+    <widget class="QLineEdit" name="lineEdit_3">
+     <property name="focusPolicy">
+      <enum>Qt::FocusPolicy::NoFocus</enum>
+     </property>
+    </widget>
+   </item>
   </layout>
  </widget>
+ <tabstops>
+  <tabstop>lineEdit_2</tabstop>
+  <tabstop>pushButton_2</tabstop>
+  <tabstop>pushButton</tabstop>
+  <tabstop>pushButton_3</tabstop>
+  <tabstop>textEdit</tabstop>
+  <tabstop>pushButton_4</tabstop>
+  <tabstop>label_9</tabstop>
+  <tabstop>pushButton_5</tabstop>
+ </tabstops>
  <resources>
   <include location="resources.qrc"/>
  </resources>
