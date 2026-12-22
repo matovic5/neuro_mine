@@ -373,9 +373,9 @@ def train_curve_plot(mdata: Union[MineData, MineSpikingData]) -> pl.figure:
     :return: Figure object
     """
     count = float(mdata.train_progress_data["train_score_curve"].shape[0])
-    m_train = np.mean(mdata.train_progress_data["train_score_curve"], axis=0)
+    m_train = np.nanmean(mdata.train_progress_data["train_score_curve"], axis=0)
     std_train = np.std(mdata.train_progress_data["train_score_curve"], axis=0) / np.sqrt(count)
-    m_test = np.mean(mdata.train_progress_data["test_score_curve"], axis=0)
+    m_test = np.nanmean(mdata.train_progress_data["test_score_curve"], axis=0)
     std_test = np.std(mdata.train_progress_data["test_score_curve"], axis=0) / np.sqrt(count)
     x = mdata.train_progress_data["cumulative_epochs"]
     fig = pl.figure()
