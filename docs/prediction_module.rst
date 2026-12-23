@@ -21,5 +21,5 @@ See possible command line prompts to parametrize the prediction
 
 Prediction GUI Explanation
 
-.. image:: _static/GUI-predict-README.png
+.. image:: _static/GUI-predict.jpg
 
